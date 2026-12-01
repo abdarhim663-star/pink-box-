@@ -1,0 +1,19 @@
+{
+  "name": "Pink Box Ain Zerga",
+  "short_name": "Pink Box",
+  "description": "إدارة متجر Pink Box Ain Zerga لمستحضرات التجميل والديكور والكراء",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFB",
+  "theme_color": "#111113",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/src/assets/images/pink_box_emblem_1796166769962.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pink Box Ain Zerga",
+  "description": "نظام إدارة متجر Pink Box Ain Zerga لمستحضرات التجميل والبيع بالتجزئة والديكور والكراء",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

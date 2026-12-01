@@ -1,0 +1,332 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile and workspace membership pointer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "partner"] },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "workspaceId", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Shared Pink Box Ain Zerga store workspace, partnership agreement, and team access configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "currency": { "type": "string", "enum": ["DZD"] },
+        "partnerEmails": { "type": "array", "description": "Up to 5 authorized partner emails" },
+        "memberUids": { "type": "array", "description": "Up to 5 authorized user UIDs" },
+        "partner1Name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "partner2Name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "partner1SharePercent": { "type": "number" },
+        "partner2SharePercent": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerEmail",
+        "businessName",
+        "currency",
+        "partnerEmails",
+        "memberUids",
+        "partner1Name",
+        "partner2Name",
+        "partner1SharePercent",
+        "partner2SharePercent",
+        "lowStockThreshold",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Cosmetics and retail inventory item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "quantityPurchased": { "type": "number" },
+        "quantityRemaining": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "name",
+        "category",
+        "purchasePrice",
+        "sellingPrice",
+        "quantityPurchased",
+        "quantityRemaining",
+        "minStockAlert",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Daily retail sale record with automatic profit calculation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "profit": { "type": "number" },
+        "employeeName": { "type": "string", "maxLength": 80 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "soldAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "productId",
+        "productName",
+        "quantity",
+        "unitPrice",
+        "unitCost",
+        "totalAmount",
+        "profit",
+        "soldAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase order that increments inventory.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "unitPurchasePrice": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "purchasedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "supplierName",
+        "productId",
+        "productName",
+        "quantity",
+        "unitPurchasePrice",
+        "totalCost",
+        "purchasedAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense (rent, salaries, electricity, transport, other).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "category": { "type": "string", "enum": ["rent", "salary", "electricity", "transport", "marketing", "maintenance", "other"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "maxLength": 40 },
+        "isSharedPartnerExpense": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "category",
+        "title",
+        "amount",
+        "expenseDate",
+        "isSharedPartnerExpense",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RentalBooking": {
+      "title": "RentalBooking",
+      "description": "Decoration service or rental item booking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "serviceType": { "type": "string", "enum": ["rental", "decoration"] },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "bookingDate": { "type": "string", "maxLength": 40 },
+        "rentalDate": { "type": "string", "maxLength": 40 },
+        "returnDate": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "depositPaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partial", "unpaid"] },
+        "returnStatus": { "type": "string", "enum": ["pending", "delivered", "returned"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "serviceType",
+        "itemName",
+        "customerName",
+        "customerPhone",
+        "bookingDate",
+        "rentalDate",
+        "returnDate",
+        "price",
+        "depositPaid",
+        "paymentStatus",
+        "returnStatus",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Staff member record and daily shift/sales tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "monthlySalary": { "type": "number" },
+        "active": { "type": "boolean" },
+        "hireDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "fullName",
+        "role",
+        "monthlySalary",
+        "active",
+        "hireDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PartnerLedgerEntry": {
+      "title": "PartnerLedgerEntry",
+      "description": "Partner capital contribution, withdrawal, or shared expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmails": { "type": "array" },
+        "partnerSlot": { "type": "string", "enum": ["partner1", "partner2", "shared"] },
+        "partnerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "entryType": { "type": "string", "enum": ["capital", "withdrawal", "shared_expense"] },
+        "amount": { "type": "number" },
+        "entryDate": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberEmails",
+        "partnerSlot",
+        "partnerName",
+        "entryType",
+        "amount",
+        "entryDate",
+        "description",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's private profile and active workspace link."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Shared Pink Box Ain Zerga store configuration and partner membership list."
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products and live inventory stock for the workspace."
+    },
+    "/workspaces/{workspaceId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Recorded daily sales and profit margins."
+    },
+    "/workspaces/{workspaceId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Recorded supplier purchases that replenish inventory."
+    },
+    "/workspaces/{workspaceId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Shop rent, salaries, electricity, transport, and operating expenses."
+    },
+    "/workspaces/{workspaceId}/rentals/{rentalId}": {
+      "schema": { "$ref": "#/entities/RentalBooking" },
+      "description": "Rental items and decoration service bookings."
+    },
+    "/workspaces/{workspaceId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employees and sales performance attribution."
+    },
+    "/workspaces/{workspaceId}/partnerLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/PartnerLedgerEntry" },
+      "description": "Partner capital contributions, withdrawals, and shared expenses."
+    }
+  }
+}
